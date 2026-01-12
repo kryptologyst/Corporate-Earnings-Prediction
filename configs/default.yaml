@@ -1,0 +1,109 @@
+# Default configuration for Corporate Earnings Prediction
+data:
+  market_data_path: "data/market_data.csv"
+  fundamentals_path: "data/fundamentals.csv"
+  labels_path: "data/labels.csv"
+  economic_indicators_path: "data/economic_indicators.csv"
+  
+  # Data generation parameters
+  n_samples: 1000
+  n_companies: 10
+  start_date: "2020-01-01"
+  end_date: "2023-12-31"
+  
+  # Time series parameters
+  lookback_window: 12  # months
+  forecast_horizon: 3   # months
+  
+features:
+  # Fundamental ratios
+  fundamental_features:
+    - "revenue_growth"
+    - "profit_margin"
+    - "debt_to_equity"
+    - "current_ratio"
+    - "roe"
+    - "pe_ratio"
+    - "pb_ratio"
+  
+  # Technical indicators
+  technical_features:
+    - "price_momentum_3m"
+    - "price_momentum_12m"
+    - "volatility_3m"
+    - "volume_trend"
+  
+  # Economic indicators
+  economic_features:
+    - "gdp_growth"
+    - "inflation_rate"
+    - "interest_rate"
+    - "market_sentiment"
+
+models:
+  # Model configurations
+  linear_regression:
+    fit_intercept: true
+    normalize: false
+  
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  
+  neural_network:
+    hidden_layers: [64, 32]
+    dropout_rate: 0.2
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 100
+    early_stopping_patience: 10
+
+validation:
+  # Time series validation
+  method: "walk_forward"
+  n_splits: 5
+  test_size: 0.2
+  gap: 1  # months between train and test
+  
+  # Purged CV parameters
+  purge_length: 1  # months to purge
+  embargo_length: 1  # months embargo
+
+backtest:
+  # Backtesting parameters
+  initial_capital: 100000
+  transaction_cost: 0.001  # 0.1% per trade
+  slippage: 0.0005  # 0.05% slippage
+  
+  # Risk management
+  max_position_size: 0.1  # 10% max position
+  stop_loss: 0.05  # 5% stop loss
+  take_profit: 0.15  # 15% take profit
+
+evaluation:
+  # ML metrics
+  ml_metrics:
+    - "rmse"
+    - "mae"
+    - "smape"
+    - "r2"
+  
+  # Financial metrics
+  financial_metrics:
+    - "sharpe_ratio"
+    - "information_ratio"
+    - "max_drawdown"
+    - "hit_rate"
+    - "calmar_ratio"
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/training.log"
+
+random_seed: 42
+device: "auto"  # auto, cpu, cuda, mps
